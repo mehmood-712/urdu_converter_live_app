@@ -1,0 +1,1 @@
+Live Urdu Text Converter turns Roman Urdu and supported English phrases into Urdu script as users type, simplifying fast, accessible Urdu communication across Windows and Android.
