@@ -14,21 +14,32 @@ class ConverterPage extends StatefulWidget {
 }
 
 class _ConverterPageState extends State<ConverterPage> {
-  final _inputController = TextEditingController();
-  final _outputController = TextEditingController();
-  final _conversionService = UrduConversionService();
+  final TextEditingController _inputController = TextEditingController();
+
+  final TextEditingController _outputController = TextEditingController();
+
+  final UrduConversionService _conversionService = UrduConversionService();
+
   Timer? _debounce;
   ConversionMode _mode = ConversionMode.auto;
 
   void _onInputChanged(String value) {
     _debounce?.cancel();
+
     _debounce = Timer(const Duration(milliseconds: 180), () {
       if (!mounted) return;
-      final converted = _conversionService.convert(value, mode: _mode);
+
+      final converted = _conversionService.convert(
+        value,
+        mode: _mode,
+      );
+
       setState(() {
         _outputController.value = TextEditingValue(
           text: converted,
-          selection: TextSelection.collapsed(offset: converted.length),
+          selection: TextSelection.collapsed(
+            offset: converted.length,
+          ),
         );
       });
     });
@@ -36,15 +47,22 @@ class _ConverterPageState extends State<ConverterPage> {
 
   void _changeMode(ConversionMode? mode) {
     if (mode == null) return;
+
     setState(() => _mode = mode);
     _onInputChanged(_inputController.text);
   }
 
   Future<void> _copyOutput() async {
-    await Clipboard.setData(ClipboardData(text: _outputController.text));
+    await Clipboard.setData(
+      ClipboardData(text: _outputController.text),
+    );
+
     if (!mounted) return;
+
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Urdu text copied to clipboard')),
+      const SnackBar(
+        content: Text('Urdu text copied to clipboard'),
+      ),
     );
   }
 
@@ -66,6 +84,7 @@ class _ConverterPageState extends State<ConverterPage> {
   @override
   Widget build(BuildContext context) {
     final isWide = MediaQuery.sizeOf(context).width >= 760;
+
     return Scaffold(
       appBar: AppBar(
         title: const Row(
@@ -100,9 +119,10 @@ class _ConverterPageState extends State<ConverterPage> {
                 Text(
                   'Live Roman Urdu conversion as you type',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Colors.black54,
-                      ),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyLarge
+                      ?.copyWith(color: Colors.black54),
                 ),
                 const SizedBox(height: 22),
                 Wrap(
@@ -116,10 +136,12 @@ class _ConverterPageState extends State<ConverterPage> {
                       value: _mode,
                       borderRadius: BorderRadius.circular(12),
                       items: ConversionMode.values
-                          .map((mode) => DropdownMenuItem(
-                                value: mode,
-                                child: Text(mode.label),
-                              ))
+                          .map(
+                            (mode) => DropdownMenuItem(
+                              value: mode,
+                              child: Text(mode.label),
+                            ),
+                          )
                           .toList(),
                       onChanged: _changeMode,
                     ),
@@ -153,9 +175,10 @@ class _ConverterPageState extends State<ConverterPage> {
                 Text(
                   'Offline starter engine: Roman Urdu transliteration and a limited set of English phrase translations.',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.black54,
-                      ),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: Colors.black54),
                 ),
               ],
             ),
@@ -168,7 +191,10 @@ class _ConverterPageState extends State<ConverterPage> {
   Widget _inputPanel() {
     return _panel(
       title: 'YOUR TEXT',
-      trailing: const Icon(Icons.edit_outlined, size: 19),
+      trailing: const Icon(
+        Icons.edit_outlined,
+        size: 19,
+      ),
       child: TextField(
         controller: _inputController,
         onChanged: _onInputChanged,
@@ -191,7 +217,10 @@ class _ConverterPageState extends State<ConverterPage> {
       trailing: IconButton(
         tooltip: 'Copy Urdu text',
         onPressed: _outputController.text.isEmpty ? null : _copyOutput,
-        icon: const Icon(Icons.copy_rounded, size: 19),
+        icon: const Icon(
+          Icons.copy_rounded,
+          size: 19,
+        ),
       ),
       child: TextField(
         controller: _outputController,
@@ -202,7 +231,10 @@ class _ConverterPageState extends State<ConverterPage> {
         textAlign: TextAlign.right,
         textAlignVertical: TextAlignVertical.top,
         keyboardType: TextInputType.multiline,
-        style: const TextStyle(fontSize: 23, height: 1.8),
+        style: const TextStyle(
+          fontSize: 23,
+          height: 1.8,
+        ),
         decoration: const InputDecoration(
           hintText: 'اردو متن یہاں ظاہر ہوگا',
           contentPadding: EdgeInsets.all(18),
@@ -221,7 +253,9 @@ class _ConverterPageState extends State<ConverterPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFFE2E9E5)),
+        border: Border.all(
+          color: const Color(0xFFE2E9E5),
+        ),
         boxShadow: const [
           BoxShadow(
             color: Color(0x09000000),
